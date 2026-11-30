@@ -16,6 +16,8 @@ def main():
     line = LINE
     if not line or not line.strip():
         raise ValueError("line must not be empty")
+    if line != line.strip():
+        raise ValueError("line must not have leading or trailing whitespace")
     if "\n" in line or "\r" in line:
         raise ValueError("line must be a single line")
     if not 1 <= len(line) <= 140:
